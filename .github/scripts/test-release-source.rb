@@ -187,7 +187,7 @@ Dir.mktmpdir('runner-source-') do |tmp|
     needs['release'] = { 'result' => release_enabled ? 'success' : 'skipped' }
     assert(enabled('publish-image', needs, dir: tmp) == should_build, "#{event}/#{status}: preserve image-only updates and quiet scheduled no-ops")
     runtimes = JSON.parse(outputs.fetch('build_matrix')).fetch('include').map { |m| m.fetch('runtime') }
-    expected = should_release ? %w[linux-arm linux-arm64 linux-x64 osx-arm64 osx-x64] : %w[linux-arm64 linux-x64]
+    expected = should_release ? %w[linux-arm64 linux-x64 osx-arm64 osx-x64] : %w[linux-arm64 linux-x64]
     assert(runtimes == expected, "#{event}/#{status}: only build required platforms")
     %w[build check merge-upstream].each do |failed|
       broken = Marshal.load(Marshal.dump(needs))

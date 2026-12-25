@@ -160,7 +160,7 @@ jobs:
             // Existing versions are quiet on the weekly schedule. Explicit
             // runs and image changes still build fresh Linux packages for the image.
             const runtimes = shouldRelease
-              ? ['linux-arm', 'linux-arm64', 'linux-x64', 'osx-arm64', 'osx-x64']
+              ? ['linux-arm64', 'linux-x64', 'osx-arm64', 'osx-x64']
               : ['linux-arm64', 'linux-x64'];
             core.setOutput('build_matrix', JSON.stringify({
               include: runtimes.map(runtime => ({
@@ -180,8 +180,6 @@ jobs:
       linux-x64-sha: ${{ steps.sha.outputs.linux-x64-sha256 }}
       linux-arm64-artifact-id: ${{ steps.artifact.outputs.linux-arm64-artifact-id }}
       linux-arm64-sha: ${{ steps.sha.outputs.linux-arm64-sha256 }}
-      linux-arm-artifact-id: ${{ steps.artifact.outputs.linux-arm-artifact-id }}
-      linux-arm-sha: ${{ steps.sha.outputs.linux-arm-sha256 }}
       osx-x64-artifact-id: ${{ steps.artifact.outputs.osx-x64-artifact-id }}
       osx-x64-sha: ${{ steps.sha.outputs.osx-x64-sha256 }}
       osx-arm64-artifact-id: ${{ steps.artifact.outputs.osx-arm64-artifact-id }}
@@ -275,12 +273,6 @@ jobs:
           artifact-ids: ${{ needs.build.outputs.linux-x64-artifact-id }}
           merge-multiple: true
           path: ./
-      - name: Download Artifact (linux-arm)
-        uses: actions/download-artifact@v5
-        with:
-          artifact-ids: ${{ needs.build.outputs.linux-arm-artifact-id }}
-          merge-multiple: true
-          path: ./
       - name: Download Artifact (linux-arm64)
         uses: actions/download-artifact@v5
         with:
@@ -294,7 +286,6 @@ jobs:
           echo "${{needs.build.outputs.osx-x64-sha}}  actions-runner-osx-x64-${{ needs.check.outputs.version }}.tar.gz" | shasum -a 256 -c
           echo "${{needs.build.outputs.osx-arm64-sha}}  actions-runner-osx-arm64-${{ needs.check.outputs.version }}.tar.gz" | shasum -a 256 -c
           echo "${{needs.build.outputs.linux-x64-sha}}  actions-runner-linux-x64-${{ needs.check.outputs.version }}.tar.gz" | shasum -a 256 -c
-          echo "${{needs.build.outputs.linux-arm-sha}}  actions-runner-linux-arm-${{ needs.check.outputs.version }}.tar.gz" | shasum -a 256 -c
           echo "${{needs.build.outputs.linux-arm64-sha}}  actions-runner-linux-arm64-${{ needs.check.outputs.version }}.tar.gz" | shasum -a 256 -c
 
       - name: Create ${{ needs.check.outputs.version }} Runner Release

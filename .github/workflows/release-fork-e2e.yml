@@ -83,7 +83,7 @@ jobs:
           assert.equal(release.target_commitish, process.env.SOURCE_SHA);
           assert.equal(tag.object.type, 'commit');
           assert.equal(tag.object.sha, process.env.SOURCE_SHA);
-          const runtimes = ['linux-arm', 'linux-arm64', 'linux-x64', 'osx-arm64', 'osx-x64'];
+          const runtimes = ['linux-arm64', 'linux-x64', 'osx-arm64', 'osx-x64'];
           assert.equal(release.assets.length, runtimes.length);
           for (const runtime of runtimes) {
             const name = `actions-runner-${runtime}-${process.env.VERSION}.tar.gz`;
