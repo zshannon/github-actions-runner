@@ -198,7 +198,7 @@ Dir.mktmpdir('runner-source-') do |tmp|
     assert(!enabled('publish-image', needs, dir: tmp), 'Never publish after release creation fails')
   end
   assert(JOBS['build']['strategy']['matrix'] == '${{ fromJSON(needs.check.outputs.build_matrix) }}', 'Build the planned platform matrix')
-  puts 'PASS: image-only pushes/manual runs build two fresh packages; new releases build five; unchanged schedules publish nothing'
+  puts 'PASS: image-only pushes/manual runs build two fresh packages; new releases build four; unchanged schedules publish nothing'
 
   image = JOBS.fetch('publish-image')
   downloads = image.fetch('steps').select { |s| s['uses'].to_s.start_with?('actions/download-artifact@') }
@@ -285,7 +285,7 @@ Dir.mktmpdir('runner-source-') do |tmp|
     ARG TARGETOS
     ARG TARGETARCH
     ARG RUNNER_VERSION
-    ARG RUNNER_CONTAINER_HOOKS_VERSION=0.7.0
+    ARG RUNNER_CONTAINER_HOOKS_VERSION=#{dockerfile[/^ARG RUNNER_CONTAINER_HOOKS_VERSION=(.+)$/, 1]}
     ARG DOCKER_VERSION=#{versions.fetch('DOCKER_VERSION')}
     ARG BUILDX_VERSION=#{versions.fetch('BUILDX_VERSION')}
 
